@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Budget Planner — AI Powered</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a9 9 0 0 1 9 9c0 4.17-2.84 7.67-6.72 8.65L12 22l-2.28-2.35C5.84 18.67 3 15.17 3 11a9 9 0 0 1 9-9z"/><path d="M12 6v6l3 3"/></svg>
+      </div>
+      <span>KisanBudget</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-panel="dashboard">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="#" class="nav-item" data-panel="expenses">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Expenses
+      </a>
+      <a href="#" class="nav-item" data-panel="ai">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        AI Advisor
+      </a>
+      <a href="#" class="nav-item" data-panel="settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-season">
+      <div class="season-label">Current season</div>
+      <select id="season-sel" class="season-select">
+        <option value="kharif">Kharif 2025</option>
+        <option value="rabi">Rabi 2025-26</option>
+        <option value="zaid">Zaid 2026</option>
+      </select>
+      <select id="crop-sel" class="season-select" style="margin-top:8px;">
+        <option value="rice">Rice</option>
+        <option value="wheat">Wheat</option>
+        <option value="sugarcane">Sugarcane</option>
+        <option value="cotton">Cotton</option>
+        <option value="maize">Maize</option>
+      </select>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <!-- DASHBOARD PANEL -->
+    <div class="panel active" id="panel-dashboard">
+      <div class="page-header">
+        <div>
+          <h1 id="page-title">Rice farm — Punjab</h1>
+          <p class="page-sub" id="page-sub">Kharif 2025 &nbsp;·&nbsp; 5 acres &nbsp;·&nbsp; AI insights active</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn-outline" onclick="exportCSV()">Export CSV</button>
+          <button class="btn-primary" onclick="showPanel('expenses')">+ Add Expense</button>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Total budget</div>
+          <div class="metric-value" id="m-budget">₹80,000</div>
+          <div class="metric-chip chip-neutral" id="m-acres">5 acres</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Spent so far</div>
+          <div class="metric-value" id="m-spent">₹47,200</div>
+          <div class="metric-chip chip-warn" id="m-pct">59% used</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Remaining</div>
+          <div class="metric-value" id="m-remain">₹32,800</div>
+          <div class="metric-chip chip-good">On track</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Expected profit</div>
+          <div class="metric-value" id="m-profit">₹38,500</div>
+          <div class="metric-chip chip-good" id="m-roi">+48% ROI</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Expense breakdown</span>
+            <span class="card-sub" id="total-spent-label">₹47,200 total</span>
+          </div>
+          <div id="expense-bars"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="card-title">Budget utilisation</span></div>
+          <div class="budget-track-wrap">
+            <div class="budget-track"><div class="budget-fill" id="budget-fill"></div></div>
+            <div class="budget-track-labels">
+              <span id="bt-spent">₹47,200 spent</span>
+              <span id="bt-budget">of ₹80,000</span>
+            </div>
+          </div>
+
+          <div class="ai-insight-block" id="ai-insight"></div>
+          <div class="ai-insight-block risk" id="ai-risk"></div>
+          <div class="ai-insight-block save" id="ai-save"></div>
+
+          <button class="btn-ai" onclick="showPanel('ai')">Ask AI advisor ↗</button>
+        </div>
+      </div>
+
+      <div class="dash-grid" style="margin-top:14px;">
+        <div class="card">
+          <div class="card-head"><span class="card-title">Category split</span></div>
+          <div style="position:relative;height:220px;"><canvas id="donutChart"></canvas></div>
+          <div id="donut-legend" class="chart-legend"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Monthly spend trend</span></div>
+          <div style="position:relative;height:220px;"><canvas id="lineChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPENSES PANEL -->
+    <div class="panel" id="panel-expenses">
+      <div class="page-header">
+        <div>
+          <h1>Expense tracker</h1>
+          <p class="page-sub">Log and manage all farm expenses</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-head"><span class="card-title">Add new expense</span></div>
+        <div class="add-form">
+          <select id="new-cat">
+            <option>Seeds</option><option>Fertilizer</option><option>Labor</option>
+            <option>Irrigation</option><option>Pesticide</option><option>Equipment</option><option>Other</option>
+          </select>
+          <input type="number" id="new-amt" placeholder="Amount (₹)" min="0" step="100" />
+          <input type="text" id="new-note" placeholder="Note (optional)" />
+          <input type="date" id="new-date" />
+          <button class="btn-primary" id="add-btn">+ Add expense</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">All expenses</span>
+          <span class="card-sub" id="exp-count">5 entries</span>
+        </div>
+        <div class="exp-table-wrap">
+          <table class="exp-table" id="exp-table">
+            <thead>
+              <tr><th>Category</th><th>Amount</th><th>Note</th><th>Date</th><th></th></tr>
+            </thead>
+            <tbody id="exp-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI ADVISOR PANEL -->
+    <div class="panel" id="panel-ai">
+      <div class="page-header">
+        <div>
+          <h1>AI Advisor</h1>
+          <p class="page-sub">Powered by Groq (Llama 3.3) — ask anything about your farm budget</p>
+        </div>
+      </div>
+
+      <div class="ai-layout">
+        <div class="card ai-chat-card">
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-msg assistant">
+              <div class="chat-bubble">Namaste! I'm your AI farm advisor. I can help you analyse expenses, suggest savings, forecast profits, and plan your crop budget for Indian farming conditions. What would you like to know?</div>
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chat-input" placeholder="Ask about your farm budget..." />
+            <button class="btn-primary" id="chat-send">Send</button>
+          </div>
+        </div>
+
+        <div class="ai-suggestions">
+          <div class="card-title" style="margin-bottom:10px;font-size:13px;">Quick questions</div>
+          <button class="suggestion-btn" onclick="askQuestion('What are the top 3 ways I can reduce expenses this season?')">Top ways to cut costs ↗</button>
+          <button class="suggestion-btn" onclick="askQuestion('Compare my current spending to average Indian farm benchmarks for this crop.')">Compare to benchmarks ↗</button>
+          <button class="suggestion-btn" onclick="askQuestion('What is the expected profit based on current MSP rates?')">Profit vs MSP ↗</button>
+          <button class="suggestion-btn" onclick="askQuestion('Am I at risk of exceeding my budget before harvest?')">Budget risk check ↗</button>
+          <button class="suggestion-btn" onclick="askQuestion('Give me a week-by-week expense plan for the rest of the season.')">Weekly expense plan ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS PANEL -->
+    <div class="panel" id="panel-settings">
+      <div class="page-header">
+        <div><h1>Settings</h1><p class="page-sub">Configure your farm details and API key</p></div>
+      </div>
+
+      <div class="card" style="max-width:520px;">
+        <div class="card-head"><span class="card-title">Farm details</span></div>
+        <div class="settings-form">
+          <label>Farm name
+            <input type="text" id="s-farm-name" value="My Punjab Farm" />
+          </label>
+          <label>Location / district
+            <input type="text" id="s-location" value="Punjab" />
+          </label>
+          <label>Land area (acres)
+            <input type="number" id="s-acres" value="5" min="0.5" step="0.5" />
+          </label>
+          <label>Total budget (₹)
+            <input type="number" id="s-budget" value="80000" min="1000" step="1000" />
+          </label>
+          <label>Groq API key (free — for AI advisor)
+            <input type="password" id="s-api-key" placeholder="gsk_..." />
+            <small>🆓 Free key at <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a> — no credit card needed. Stored only in your browser.</small>
+          </label>
+          <button class="btn-primary" id="save-settings">Save settings</button>
+          <div id="settings-msg" style="font-size:13px;color:#3B6D11;margin-top:6px;display:none;">Settings saved!</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
